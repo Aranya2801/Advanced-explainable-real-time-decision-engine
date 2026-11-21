@@ -1,0 +1,929 @@
+{
+  "injected": {
+    "concept_drift_day": 45,
+    "covariate_shift_day": 52,
+    "train_end_day": 42
+  },
+  "first_voltage_psi_alert_day": 52,
+  "voltage_detection_delay_days": 0,
+  "false_alarm_days_in_train_period": 1,
+  "false_alarm_days_in_train_period_fixed_thresholds": 43,
+  "n_train_days": 43,
+  "post_train_status": [
+    {
+      "day": 43,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 44,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 45,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 46,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 47,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 48,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 49,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 50,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 51,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "OK"
+    },
+    {
+      "day": 52,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 53,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 54,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 55,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 56,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 57,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 58,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 59,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 60,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 61,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    },
+    {
+      "day": 62,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "voltage_status": "ALERT"
+    }
+  ],
+  "ph_lambda": 14.276674633825078,
+  "daily": [
+    {
+      "day": 0,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03069171684827534,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.020261238402760926,
+      "psi_power_mean": 0.03230796637447252,
+      "psi_sub3_wh": 0.0033914512288664425,
+      "ks_voltage_mean": 0.03918987043580682
+    },
+    {
+      "day": 1,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.016829860472958137,
+      "psi_power_mean": 0.026925235607756247,
+      "psi_sub3_wh": 0.009207327531043502,
+      "ks_voltage_mean": 0.030396296296296282
+    },
+    {
+      "day": 2,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.024668665849886483,
+      "psi_power_mean": 0.02580720941289826,
+      "psi_sub3_wh": 0.011524302185423801,
+      "ks_voltage_mean": 0.054148148148148154
+    },
+    {
+      "day": 3,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.012023311289588369,
+      "psi_power_mean": 0.04877622855497593,
+      "psi_sub3_wh": 0.006623905674080206,
+      "ks_voltage_mean": 0.026561111111111105
+    },
+    {
+      "day": 4,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.008427269517593431,
+      "psi_power_mean": 0.04565789326389897,
+      "psi_sub3_wh": 0.007051805197309871,
+      "ks_voltage_mean": 0.038172222222222274
+    },
+    {
+      "day": 5,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0068055512970737145,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.022808254453362757,
+      "psi_power_mean": 0.058045014725318506,
+      "psi_sub3_wh": 0.0007211520723796678,
+      "ks_voltage_mean": 0.04769259259259251
+    },
+    {
+      "day": 6,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.020227933758151247,
+      "psi_power_mean": 0.040105245827396524,
+      "psi_sub3_wh": 0.00220534142044933,
+      "ks_voltage_mean": 0.053511111111111065
+    },
+    {
+      "day": 7,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.01286306314963309,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.033387038918744165,
+      "psi_power_mean": 0.07183486090051934,
+      "psi_sub3_wh": 0.01732809240552791,
+      "ks_voltage_mean": 0.043911111111111234
+    },
+    {
+      "day": 8,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.019939473728015827,
+      "psi_power_mean": 0.03832624378390065,
+      "psi_sub3_wh": 0.018706558646319187,
+      "ks_voltage_mean": 0.048561111111111166
+    },
+    {
+      "day": 9,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.01574193823827361,
+      "psi_power_mean": 0.04113477734643555,
+      "psi_sub3_wh": 0.0014040258327846296,
+      "ks_voltage_mean": 0.024379629629629612
+    },
+    {
+      "day": 10,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.010570434382032754,
+      "psi_power_mean": 0.05003252272641891,
+      "psi_sub3_wh": 0.003977532646964743,
+      "ks_voltage_mean": 0.0339962962962963
+    },
+    {
+      "day": 11,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.02651418705318115,
+      "psi_power_mean": 0.038990963016186715,
+      "psi_sub3_wh": 0.007694740152897428,
+      "ks_voltage_mean": 0.0341425925925926
+    },
+    {
+      "day": 12,
+      "overall": "ALERT",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.15816366888198866,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.029817142997415166,
+      "psi_power_mean": 0.10109705548741552,
+      "psi_sub3_wh": 0.029857823166253995,
+      "ks_voltage_mean": 0.08371111111111107
+    },
+    {
+      "day": 13,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.049746396470121364,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.01403320485238288,
+      "psi_power_mean": 0.06025838229347088,
+      "psi_sub3_wh": 0.0032073013310015028,
+      "ks_voltage_mean": 0.04402777777777778
+    },
+    {
+      "day": 14,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.010335964007786184,
+      "psi_power_mean": 0.030194843009115825,
+      "psi_sub3_wh": 0.0033626724388102934,
+      "ks_voltage_mean": 0.03208148148148149
+    },
+    {
+      "day": 15,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03337782798241175,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.01675273416426773,
+      "psi_power_mean": 0.057541512183042515,
+      "psi_sub3_wh": 0.0023617143417623576,
+      "ks_voltage_mean": 0.03742037037037041
+    },
+    {
+      "day": 16,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.03830026671061409,
+      "psi_power_mean": 0.04592103249558533,
+      "psi_sub3_wh": 0.006189194671182117,
+      "ks_voltage_mean": 0.05088333333333328
+    },
+    {
+      "day": 17,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.021773602736681413,
+      "psi_power_mean": 0.03367019376362334,
+      "psi_sub3_wh": 0.010791245613933081,
+      "ks_voltage_mean": 0.0418925925925927
+    },
+    {
+      "day": 18,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.027937879628123753,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.028690515830775656,
+      "psi_power_mean": 0.026679497862482464,
+      "psi_sub3_wh": 0.0026687013622644553,
+      "ks_voltage_mean": 0.05119444444444443
+    },
+    {
+      "day": 19,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.017476763157807936,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.036943989226704346,
+      "psi_power_mean": 0.04951912755658646,
+      "psi_sub3_wh": 0.022548635128637095,
+      "ks_voltage_mean": 0.04695185185185169
+    },
+    {
+      "day": 20,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03069171684827534,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.002289886423364374,
+      "psi_power_mean": 0.05004594330301459,
+      "psi_sub3_wh": 0.008523116216536264,
+      "ks_voltage_mean": 0.018640740740740847
+    },
+    {
+      "day": 21,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.012513463583619188,
+      "psi_power_mean": 0.020677035932460057,
+      "psi_sub3_wh": 0.0035938760314581236,
+      "ks_voltage_mean": 0.030031481481481437
+    },
+    {
+      "day": 22,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.011624881469944587,
+      "psi_power_mean": 0.03326611578559128,
+      "psi_sub3_wh": 0.009195510612474752,
+      "ks_voltage_mean": 0.02566296296296297
+    },
+    {
+      "day": 23,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.015691014050761426,
+      "psi_power_mean": 0.024383150374312053,
+      "psi_sub3_wh": 0.007445616154686679,
+      "ks_voltage_mean": 0.026059259259259338
+    },
+    {
+      "day": 24,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.023169752169613454,
+      "psi_power_mean": 0.03654428116853025,
+      "psi_sub3_wh": 0.006996379207961034,
+      "ks_voltage_mean": 0.032850000000000046
+    },
+    {
+      "day": 25,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.017256839611984466,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.013027571210692743,
+      "psi_power_mean": 0.03828730875896986,
+      "psi_sub3_wh": 0.0012987645740677987,
+      "ks_voltage_mean": 0.03380740740740751
+    },
+    {
+      "day": 26,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.002354629754896415,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.02162917956790883,
+      "psi_power_mean": 0.05123874982283236,
+      "psi_sub3_wh": 0.002066946323119159,
+      "ks_voltage_mean": 0.030827777777777676
+    },
+    {
+      "day": 27,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.08538465976743687,
+      "psi_power_mean": 0.059939581798531566,
+      "psi_sub3_wh": 0.0012887232063633453,
+      "ks_voltage_mean": 0.08181111111111106
+    },
+    {
+      "day": 28,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.011451678738987302,
+      "psi_power_mean": 0.013551911681684707,
+      "psi_sub3_wh": 0.0061683985802896205,
+      "ks_voltage_mean": 0.024111111111111083
+    },
+    {
+      "day": 29,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.022246821464313827,
+      "psi_power_mean": 0.03616545573710101,
+      "psi_sub3_wh": 0.001455940019277143,
+      "ks_voltage_mean": 0.04553518518518518
+    },
+    {
+      "day": 30,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.053473219603564055,
+      "psi_power_mean": 0.020113840089641837,
+      "psi_sub3_wh": 0.005037455510185346,
+      "ks_voltage_mean": 0.07589629629629624
+    },
+    {
+      "day": 31,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.017227126427343108,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.030522744567290806,
+      "psi_power_mean": 0.0763168841141264,
+      "psi_sub3_wh": 0.010251410415943745,
+      "ks_voltage_mean": 0.035990740740740726
+    },
+    {
+      "day": 32,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.007161363904174571,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.019371019126101025,
+      "psi_power_mean": 0.02799245428539683,
+      "psi_sub3_wh": 0.013447693577582307,
+      "ks_voltage_mean": 0.031209259259259263
+    },
+    {
+      "day": 33,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.035914495372695455,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.04994748796146745,
+      "psi_power_mean": 0.10167111624674596,
+      "psi_sub3_wh": 0.01223561598786398,
+      "ks_voltage_mean": 0.06707592592592593
+    },
+    {
+      "day": 34,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.021377154058684802,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.040117956469997745,
+      "psi_power_mean": 0.08414782276203231,
+      "psi_sub3_wh": 0.012019068420252762,
+      "ks_voltage_mean": 0.08118333333333327
+    },
+    {
+      "day": 35,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03305011658347451,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.010999951886861533,
+      "psi_power_mean": 0.03361212612748495,
+      "psi_sub3_wh": 0.00047007409746400297,
+      "ks_voltage_mean": 0.024901851851851897
+    },
+    {
+      "day": 36,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.010887756668118925,
+      "psi_power_mean": 0.010838522013160566,
+      "psi_sub3_wh": 0.004757234436444637,
+      "ks_voltage_mean": 0.025844444444444448
+    },
+    {
+      "day": 37,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.012873944859768964,
+      "psi_power_mean": 0.018482721867085876,
+      "psi_sub3_wh": 0.014708982855218098,
+      "ks_voltage_mean": 0.0337685185185185
+    },
+    {
+      "day": 38,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.005967810359507005,
+      "psi_power_mean": 0.04788785056715789,
+      "psi_sub3_wh": 0.0017543948509196226,
+      "ks_voltage_mean": 0.01669074074074084
+    },
+    {
+      "day": 39,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.006828654384460684,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.015762869176356845,
+      "psi_power_mean": 0.049092612500994455,
+      "psi_sub3_wh": 0.017341332119383508,
+      "ks_voltage_mean": 0.0324740740740741
+    },
+    {
+      "day": 40,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.03919669718147937,
+      "psi_power_mean": 0.04151313680447054,
+      "psi_sub3_wh": 0.0034447850219053067,
+      "ks_voltage_mean": 0.06761666666666655
+    },
+    {
+      "day": 41,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.02648767545741637,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.04019233693141665,
+      "psi_power_mean": 0.07295070105564058,
+      "psi_sub3_wh": 0.005220447601455679,
+      "ks_voltage_mean": 0.07798518518518505
+    },
+    {
+      "day": 42,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.02516019925456386,
+      "psi_power_mean": 0.0503588501215426,
+      "psi_sub3_wh": 0.007704991146753069,
+      "ks_voltage_mean": 0.03750628019323665
+    },
+    {
+      "day": 43,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0044509215421773,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.012215523655100757,
+      "psi_power_mean": 0.0463251295388166,
+      "psi_sub3_wh": 0.019736650578176168,
+      "ks_voltage_mean": 0.03893888888888891
+    },
+    {
+      "day": 44,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03238880117030105,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.010843227786501743,
+      "psi_power_mean": 0.009815538659726078,
+      "psi_sub3_wh": 0.0020822270560223776,
+      "ks_voltage_mean": 0.03126851851851842
+    },
+    {
+      "day": 45,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.04519471924010822,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.012666245040855752,
+      "psi_power_mean": 0.011451841666419743,
+      "psi_sub3_wh": 0.0041699445498321434,
+      "ks_voltage_mean": 0.037498148148148114
+    },
+    {
+      "day": 46,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.04725688802348993,
+      "voltage_status": "OK",
+      "n_alert": 1,
+      "psi_voltage_mean": 0.02412239762252528,
+      "psi_power_mean": 0.024285582846713227,
+      "psi_sub3_wh": 0.0026834870120564253,
+      "ks_voltage_mean": 0.05138518518518531
+    },
+    {
+      "day": 47,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.043088023466610004,
+      "psi_power_mean": 0.0816027982818716,
+      "psi_sub3_wh": 0.0024245342300583763,
+      "ks_voltage_mean": 0.06658703703703694
+    },
+    {
+      "day": 48,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03352565200232897,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.018369300075291903,
+      "psi_power_mean": 0.08633551432156086,
+      "psi_sub3_wh": 0.002857981315608888,
+      "ks_voltage_mean": 0.037575925925925846
+    },
+    {
+      "day": 49,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.06098799621159826,
+      "voltage_status": "OK",
+      "n_alert": 2,
+      "psi_voltage_mean": 0.014955303621974779,
+      "psi_power_mean": 0.01976944624661192,
+      "psi_sub3_wh": 0.0011197192090693369,
+      "ks_voltage_mean": 0.029948148148148057
+    },
+    {
+      "day": 50,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.04806940467446083,
+      "voltage_status": "OK",
+      "n_alert": 2,
+      "psi_voltage_mean": 0.02245466558289744,
+      "psi_power_mean": 0.05651124994705705,
+      "psi_sub3_wh": 0.05758320940165863,
+      "ks_voltage_mean": 0.04873236714975843
+    },
+    {
+      "day": 51,
+      "overall": "OK",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.0,
+      "voltage_status": "OK",
+      "n_alert": 0,
+      "psi_voltage_mean": 0.0041869765769800785,
+      "psi_power_mean": 0.028587516325167983,
+      "psi_sub3_wh": 0.011027554935620736,
+      "ks_voltage_mean": 0.0267
+    },
+    {
+      "day": 52,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.09889618749410385,
+      "voltage_status": "ALERT",
+      "n_alert": 3,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.054604812865757864,
+      "psi_sub3_wh": 0.004106934813805947,
+      "ks_voltage_mean": 0.9296851851851851
+    },
+    {
+      "day": 53,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.01306841019057528,
+      "voltage_status": "ALERT",
+      "n_alert": 1,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.0652728962790566,
+      "psi_sub3_wh": 0.010371539474616267,
+      "ks_voltage_mean": 0.9317703703703704
+    },
+    {
+      "day": 54,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.041323632087573746,
+      "voltage_status": "ALERT",
+      "n_alert": 2,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.07038789400870579,
+      "psi_sub3_wh": 0.025075902630293422,
+      "ks_voltage_mean": 0.9375833333333332
+    },
+    {
+      "day": 55,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.03896900233267733,
+      "voltage_status": "ALERT",
+      "n_alert": 2,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.07845761731738118,
+      "psi_sub3_wh": 0.004714390475342329,
+      "ks_voltage_mean": 0.9319999999999999
+    },
+    {
+      "day": 56,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.028287962316538046,
+      "voltage_status": "ALERT",
+      "n_alert": 1,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.009793056030713346,
+      "psi_sub3_wh": 0.029743685100350123,
+      "ks_voltage_mean": 0.9263833333333332
+    },
+    {
+      "day": 57,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.041611583364995056,
+      "voltage_status": "ALERT",
+      "n_alert": 1,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.044184440054185176,
+      "psi_sub3_wh": 0.006065316258057377,
+      "ks_voltage_mean": 0.9289833333333333
+    },
+    {
+      "day": 58,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.054201719578829764,
+      "voltage_status": "ALERT",
+      "n_alert": 2,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.029142533397304406,
+      "psi_sub3_wh": 0.004940331646971821,
+      "ks_voltage_mean": 0.9286981481481481
+    },
+    {
+      "day": 59,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.01103112270455358,
+      "voltage_status": "ALERT",
+      "n_alert": 1,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.02959041790073247,
+      "psi_sub3_wh": 0.00798670847377985,
+      "ks_voltage_mean": 0.9311703703703703
+    },
+    {
+      "day": 60,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.05505928062276043,
+      "voltage_status": "ALERT",
+      "n_alert": 2,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.055456397847905604,
+      "psi_sub3_wh": 0.010070902983007134,
+      "ks_voltage_mean": 0.9310555555555555
+    },
+    {
+      "day": 61,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.052533681486388276,
+      "voltage_status": "ALERT",
+      "n_alert": 2,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.0752196733974776,
+      "psi_sub3_wh": 0.007481352495559373,
+      "ks_voltage_mean": 0.9353833333333332
+    },
+    {
+      "day": 62,
+      "overall": "WARN",
+      "overall_fixed_thresholds": "ALERT",
+      "drift_impact": 0.06152150450929526,
+      "voltage_status": "ALERT",
+      "n_alert": 2,
+      "psi_voltage_mean": 8.289400730296608,
+      "psi_power_mean": 0.06911060632614593,
+      "psi_sub3_wh": 0.00448560538712549,
+      "ks_voltage_mean": 0.9343078014184397
+    }
+  ],
+  "brier_before_after_ev": {
+    "meter-001": {
+      "before_ev_day": 0.07800422712467221,
+      "after_ev_day": 0.07020734205585329
+    },
+    "meter-002": {
+      "before_ev_day": 0.07995538366318077,
+      "after_ev_day": 0.09132778393159206
+    },
+    "meter-003": {
+      "before_ev_day": 0.005523023480984396,
+      "after_ev_day": 0.0263679591198546
+    }
+  },
+  "page_hinkley_alarm_days": {
+    "meter-001": [
+      45,
+      50,
+      54,
+      56,
+      57,
+      58
+    ],
+    "meter-002": [
+      45,
+      47,
+      50,
+      55,
+      56,
+      58,
+      60
+    ],
+    "meter-003": [
+      53
+    ]
+  }
+}

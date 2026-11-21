@@ -1,0 +1,155 @@
+{
+  "deployed_members": [
+    "robust_zscore",
+    "isolation_forest",
+    "lof",
+    "autoencoder"
+  ],
+  "test_pr_auc_deployed": 0.2933112398147445,
+  "test_fpr_deployed": 0.017432052483598876,
+  "per_detector": [
+    {
+      "split": "calibration",
+      "detector": "robust_zscore",
+      "prevalence": 0.015938697318007664,
+      "pr_auc": 0.2627610741805365,
+      "roc_auc": 0.9105930959711523
+    },
+    {
+      "split": "calibration",
+      "detector": "isolation_forest",
+      "prevalence": 0.015938697318007664,
+      "pr_auc": 0.26578044144497626,
+      "roc_auc": 0.9333594395792651
+    },
+    {
+      "split": "calibration",
+      "detector": "lof",
+      "prevalence": 0.015938697318007664,
+      "pr_auc": 0.27013375201084416,
+      "roc_auc": 0.9355053430450564
+    },
+    {
+      "split": "calibration",
+      "detector": "autoencoder",
+      "prevalence": 0.015938697318007664,
+      "pr_auc": 0.17988144426212,
+      "roc_auc": 0.9120074754711105
+    },
+    {
+      "split": "calibration",
+      "detector": "cusum",
+      "prevalence": 0.015938697318007664,
+      "pr_auc": 0.05340751666625845,
+      "roc_auc": 0.6348504905777916
+    },
+    {
+      "split": "calibration",
+      "detector": "anomaly_score",
+      "prevalence": 0.015938697318007664,
+      "pr_auc": 0.2352794464990567,
+      "roc_auc": 0.9490778455308903
+    },
+    {
+      "split": "test",
+      "detector": "robust_zscore",
+      "prevalence": 0.01939160003676133,
+      "pr_auc": 0.2397348607480974,
+      "roc_auc": 0.9226268894051177
+    },
+    {
+      "split": "test",
+      "detector": "isolation_forest",
+      "prevalence": 0.01939160003676133,
+      "pr_auc": 0.1202643881279269,
+      "roc_auc": 0.8466902374998335
+    },
+    {
+      "split": "test",
+      "detector": "lof",
+      "prevalence": 0.01939160003676133,
+      "pr_auc": 0.09867860762646166,
+      "roc_auc": 0.8806349023039305
+    },
+    {
+      "split": "test",
+      "detector": "autoencoder",
+      "prevalence": 0.01939160003676133,
+      "pr_auc": 0.21184375805701489,
+      "roc_auc": 0.8960370796448385
+    },
+    {
+      "split": "test",
+      "detector": "cusum",
+      "prevalence": 0.01939160003676133,
+      "pr_auc": 0.04451426836344702,
+      "roc_auc": 0.6648804949874965
+    },
+    {
+      "split": "test",
+      "detector": "anomaly_score",
+      "prevalence": 0.01939160003676133,
+      "pr_auc": 0.2190106192917382,
+      "roc_auc": 0.9384779045647762
+    }
+  ],
+  "composition_calibration": [
+    {
+      "members": "all - cusum",
+      "cal_pr_auc": 0.4153791380062189
+    },
+    {
+      "members": "all - autoencoder",
+      "cal_pr_auc": 0.23798575522079352
+    },
+    {
+      "members": "all",
+      "cal_pr_auc": 0.2352794464990567
+    },
+    {
+      "members": "all - isolation_forest",
+      "cal_pr_auc": 0.22075712250574597
+    },
+    {
+      "members": "all - robust_zscore",
+      "cal_pr_auc": 0.2034381737482342
+    },
+    {
+      "members": "all - lof",
+      "cal_pr_auc": 0.1662369421960551
+    }
+  ],
+  "selected_members": [
+    "robust_zscore",
+    "isolation_forest",
+    "lof",
+    "autoencoder"
+  ],
+  "test_pr_auc_all": 0.2190106192917382,
+  "test_pr_auc_selected": 0.2933112398147445,
+  "recall_by_type_at_alert_threshold": [
+    {
+      "type": "collective",
+      "n_windows": 116,
+      "recall_all": 0.3793103448275862,
+      "recall_selected": 0.39655172413793105
+    },
+    {
+      "type": "point",
+      "n_windows": 83,
+      "recall_all": 0.25301204819277107,
+      "recall_selected": 0.42168674698795183
+    },
+    {
+      "type": "rare_brownout",
+      "n_windows": 12,
+      "recall_all": 0.16666666666666666,
+      "recall_selected": 0.16666666666666666
+    }
+  ],
+  "false_positive_rate_at_alert_threshold": {
+    "all": 0.018462980318650422,
+    "selected": 0.017432052483598876
+  },
+  "alert_threshold": 0.98
+}

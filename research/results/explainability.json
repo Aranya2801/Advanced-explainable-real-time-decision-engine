@@ -1,0 +1,75 @@
+{
+  "additivity_max_error": 6.198883056640625e-06,
+  "output_space": "log_odds",
+  "deletion_test": [
+    {
+      "k": 1,
+      "mean_abs_delta_top_shap": 1.0595810413360596,
+      "mean_abs_delta_random": 0.1259009838104248,
+      "ratio": 8.415987014770508
+    },
+    {
+      "k": 3,
+      "mean_abs_delta_top_shap": 1.5315191745758057,
+      "mean_abs_delta_random": 0.35676559805870056,
+      "ratio": 4.292788505554199
+    },
+    {
+      "k": 5,
+      "mean_abs_delta_top_shap": 1.8149036169052124,
+      "mean_abs_delta_random": 0.43821191787719727,
+      "ratio": 4.141611576080322
+    },
+    {
+      "k": 10,
+      "mean_abs_delta_top_shap": 2.2159245014190674,
+      "mean_abs_delta_random": 0.7900543808937073,
+      "ratio": 2.804774761199951
+    }
+  ],
+  "stability_spearman_mean": 0.9637505285412263,
+  "stability_top5_jaccard_mean": 0.9033333333333333,
+  "shap_vs_permutation_spearman": 0.7095137420718816,
+  "permutation_top10": {
+    "unmetered_kw": 0.16567818547749882,
+    "hour_cos": 0.040352681017183,
+    "baseline_same_time_7d": 0.023379637816620485,
+    "hour_sin": 0.020691811346878624,
+    "power_roll_mean_288": 0.015784816581590515,
+    "power_roll_mean_2016": 0.010676347802988095,
+    "power_max": 0.009410644203809474,
+    "power_roll_std_288": 0.008928728810223033,
+    "power_mean": 0.00629947295285264,
+    "power_roll_max_288": 0.006006109726996704
+  },
+  "shap_top10": {
+    "unmetered_kw": 1.1470457315444946,
+    "hour_cos": 0.4354954659938812,
+    "hour_sin": 0.3804945647716522,
+    "baseline_same_time_7d": 0.31437844038009644,
+    "power_mean": 0.20695480704307556,
+    "power_max": 0.2023075670003891,
+    "power_roll_max_288": 0.19084905087947845,
+    "intensity_mean": 0.1730503886938095,
+    "power_roll_std_288": 0.16973572969436646,
+    "zscore_24h": 0.16971488296985626
+  },
+  "counterfactuals": [
+    {
+      "lever": "reduce_current_load",
+      "n": 200,
+      "achievable_rate": 0.89,
+      "median_required_change_pct": 29.8,
+      "validity_rate": 1.0,
+      "plausibility_rate": 0.9662921348314607
+    },
+    {
+      "lever": "reduce_flexible_appliances",
+      "n": 200,
+      "achievable_rate": 0.225,
+      "median_required_change_pct": 22.0,
+      "validity_rate": 1.0,
+      "plausibility_rate": 0.8666666666666667
+    }
+  ]
+}

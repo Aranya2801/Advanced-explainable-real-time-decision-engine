@@ -1,0 +1,104 @@
+{
+  "model_version": "v20261121-151156",
+  "classifier": "xgboost",
+  "promoted": true,
+  "mlflow_run_id": "2f1114a9dfaa45d0b3761424455dd884",
+  "boundaries": {
+    "train_start": "2026-01-05 00:25:00+00:00",
+    "train_end": "2026-02-16 17:55:00+00:00",
+    "calibration_start": "2026-02-16 19:00:00+00:00",
+    "calibration_end": "2026-02-24 08:10:00+00:00",
+    "test_start": "2026-02-24 09:15:00+00:00",
+    "test_end": "2026-03-08 23:25:00+00:00",
+    "embargo": "0 days 01:00:00"
+  },
+  "peak_threshold_kw": 2.79195,
+  "decision_threshold": 0.31999999999999995,
+  "n": {
+    "train": 36921,
+    "calibration": 6525,
+    "test": 10881
+  },
+  "test": {
+    "classification_raw": {
+      "n": 10881.0,
+      "prevalence": 0.14309346567411083,
+      "accuracy": 0.9154489477070122,
+      "precision": 0.7647547797173733,
+      "recall": 0.5908798972382787,
+      "f1": 0.6666666666666666,
+      "brier": 0.06424318379950948,
+      "log_loss": 0.21911597470109417,
+      "ece": 0.023410073598490542,
+      "threshold": 0.5,
+      "roc_auc": 0.9312427621676177,
+      "pr_auc": 0.7605152156124108
+    },
+    "classification_calibrated": {
+      "n": 10881.0,
+      "prevalence": 0.14309346567411083,
+      "accuracy": 0.9091995221027479,
+      "precision": 0.6865573770491803,
+      "recall": 0.6724470134874759,
+      "f1": 0.6794289422452953,
+      "brier": 0.06333525219222204,
+      "log_loss": 0.21278653572329867,
+      "ece": 0.012205835373694457,
+      "threshold": 0.31999999999999995,
+      "roc_auc": 0.9312427621676177,
+      "pr_auc": 0.7605152156124108
+    },
+    "regression": {
+      "mae": 0.43711744048681017,
+      "rmse": 0.605626065934987,
+      "smape": 0.27591259060112694,
+      "bias": -0.05174727350619285,
+      "mase_vs_persistence": 0.6956921012736954
+    },
+    "interval_split_conformal": {
+      "coverage": 0.8921055050087309,
+      "target_coverage": 0.9,
+      "mean_width": 1.6277106185153778,
+      "interval_score": 2.5795200181746236
+    },
+    "interval_adaptive_conformal": {
+      "coverage": 0.8989982538369635,
+      "target_coverage": 0.9,
+      "mean_width": 1.891177498760983,
+      "interval_score": 2.745524472839889
+    },
+    "conformal_set_coverage": 0.8987225438838342,
+    "conformal_mean_set_size": 0.9688447752963882,
+    "ensemble_std_error_spearman": 0.9098351197315411
+  },
+  "explainability": {
+    "max_additivity_error": 6.198883056640625e-06,
+    "output_space": "log_odds"
+  },
+  "anomaly": {
+    "n_anomalous_windows": 211,
+    "prevalence": 0.01939160003676133,
+    "detectors": {
+      "robust_zscore_pct": {
+        "pr_auc": 0.2397348607480974,
+        "roc_auc": 0.9226268894051177
+      },
+      "isolation_forest_pct": {
+        "pr_auc": 0.1202643881279269,
+        "roc_auc": 0.8466902374998335
+      },
+      "lof_pct": {
+        "pr_auc": 0.09867860762646166,
+        "roc_auc": 0.8806349023039305
+      },
+      "autoencoder_pct": {
+        "pr_auc": 0.21184375805701489,
+        "roc_auc": 0.8960370796448385
+      },
+      "anomaly_score": {
+        "pr_auc": 0.2933112398147445,
+        "roc_auc": 0.9487918467422058
+      }
+    }
+  }
+}

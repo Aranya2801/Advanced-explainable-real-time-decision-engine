@@ -1,0 +1,221 @@
+{
+  "calibration": [
+    {
+      "method": "none",
+      "ece": 0.023410073598490542,
+      "brier": 0.06424318379950948,
+      "log_loss": 0.21911597470109417,
+      "pr_auc": 0.7605152156124108,
+      "roc_auc": 0.9312427621676177
+    },
+    {
+      "method": "sigmoid",
+      "ece": 0.012205835373694457,
+      "brier": 0.06333525219222204,
+      "log_loss": 0.21278653572329867,
+      "pr_auc": 0.7605152156124108,
+      "roc_auc": 0.9312427621676177
+    },
+    {
+      "method": "isotonic",
+      "ece": 0.016623187869395976,
+      "brier": 0.06391530007337773,
+      "log_loss": 0.21953376684032672,
+      "pr_auc": 0.7423275858614208,
+      "roc_auc": 0.9294011531487447
+    }
+  ],
+  "conformal": [
+    {
+      "method": "split_unnormalised",
+      "coverage": 0.8793309438470729,
+      "target_coverage": 0.9,
+      "mean_width": 1.6926102204539717,
+      "interval_score": 2.7585577394608753
+    },
+    {
+      "method": "split_normalised",
+      "coverage": 0.8921055050087309,
+      "target_coverage": 0.9,
+      "mean_width": 1.6277106185153778,
+      "interval_score": 2.5795200181746236
+    },
+    {
+      "method": "aci_unnormalised",
+      "coverage": 0.8989982538369635,
+      "target_coverage": 0.9,
+      "mean_width": 2.269183621822566,
+      "interval_score": 3.125890898456744
+    },
+    {
+      "method": "aci_normalised",
+      "coverage": 0.8989982538369635,
+      "target_coverage": 0.9,
+      "mean_width": 1.891177498760983,
+      "interval_score": 2.745524472839889
+    }
+  ],
+  "coverage_by_meter": {
+    "split_unnormalised": {
+      "meter-001": 0.8872346291701131,
+      "meter-002": 0.8544251447477254,
+      "meter-003": 0.8963330576233802
+    },
+    "split_normalised": {
+      "meter-001": 0.8985387372484147,
+      "meter-002": 0.8731734215605184,
+      "meter-003": 0.9046043562172594
+    },
+    "aci_unnormalised": {
+      "meter-001": 0.8957816377171216,
+      "meter-002": 0.8877860490763717,
+      "meter-003": 0.9134270747173973
+    },
+    "aci_normalised": {
+      "meter-001": 0.9010201268265784,
+      "meter-002": 0.8864074993107252,
+      "meter-003": 0.909567135373587
+    }
+  },
+  "daily_coverage": [
+    {
+      "day": "2026-02-24 00:00:00+00:00",
+      "split_unnormalised": 0.839924670433145,
+      "split_normalised": 0.8267419962335216,
+      "aci_unnormalised": 0.8813559322033898,
+      "aci_normalised": 0.8888888888888888
+    },
+    {
+      "day": "2026-02-25 00:00:00+00:00",
+      "split_unnormalised": 0.9097222222222222,
+      "split_normalised": 0.8923611111111112,
+      "aci_unnormalised": 0.9074074074074074,
+      "aci_normalised": 0.9155092592592593
+    },
+    {
+      "day": "2026-02-26 00:00:00+00:00",
+      "split_unnormalised": 0.8645833333333334,
+      "split_normalised": 0.8692129629629629,
+      "aci_unnormalised": 0.9155092592592593,
+      "aci_normalised": 0.90625
+    },
+    {
+      "day": "2026-02-27 00:00:00+00:00",
+      "split_unnormalised": 0.8773148148148148,
+      "split_normalised": 0.9039351851851852,
+      "aci_unnormalised": 0.8842592592592593,
+      "aci_normalised": 0.8900462962962963
+    },
+    {
+      "day": "2026-02-28 00:00:00+00:00",
+      "split_unnormalised": 0.8564814814814815,
+      "split_normalised": 0.8645833333333334,
+      "aci_unnormalised": 0.9131944444444444,
+      "aci_normalised": 0.8981481481481481
+    },
+    {
+      "day": "2026-03-01 00:00:00+00:00",
+      "split_unnormalised": 0.8645833333333334,
+      "split_normalised": 0.8761574074074074,
+      "aci_unnormalised": 0.8703703703703703,
+      "aci_normalised": 0.8726851851851852
+    },
+    {
+      "day": "2026-03-02 00:00:00+00:00",
+      "split_unnormalised": 0.8807870370370371,
+      "split_normalised": 0.8715277777777778,
+      "aci_unnormalised": 0.9328703703703703,
+      "aci_normalised": 0.9398148148148148
+    },
+    {
+      "day": "2026-03-03 00:00:00+00:00",
+      "split_unnormalised": 0.90625,
+      "split_normalised": 0.9189814814814815,
+      "aci_unnormalised": 0.8842592592592593,
+      "aci_normalised": 0.8865740740740741
+    },
+    {
+      "day": "2026-03-04 00:00:00+00:00",
+      "split_unnormalised": 0.8726851851851852,
+      "split_normalised": 0.8935185185185185,
+      "aci_unnormalised": 0.9050925925925926,
+      "aci_normalised": 0.8935185185185185
+    },
+    {
+      "day": "2026-03-05 00:00:00+00:00",
+      "split_unnormalised": 0.8668981481481481,
+      "split_normalised": 0.8611111111111112,
+      "aci_unnormalised": 0.8738425925925926,
+      "aci_normalised": 0.8831018518518519
+    },
+    {
+      "day": "2026-03-06 00:00:00+00:00",
+      "split_unnormalised": 0.875,
+      "split_normalised": 0.9178240740740741,
+      "aci_unnormalised": 0.9189814814814815,
+      "aci_normalised": 0.9212962962962963
+    },
+    {
+      "day": "2026-03-07 00:00:00+00:00",
+      "split_unnormalised": 0.8912037037037037,
+      "split_normalised": 0.9259259259259259,
+      "aci_unnormalised": 0.8761574074074074,
+      "aci_normalised": 0.8831018518518519
+    },
+    {
+      "day": "2026-03-08 00:00:00+00:00",
+      "split_unnormalised": 0.9113475177304965,
+      "split_normalised": 0.9515366430260047,
+      "aci_unnormalised": 0.91725768321513,
+      "aci_normalised": 0.9042553191489362
+    }
+  ],
+  "ensemble_std_vs_sq_error_spearman": 0.9098351197315411,
+  "risk_coverage": [
+    {
+      "coverage": 0.1,
+      "brier_on_retained": 0.0009181465421078889
+    },
+    {
+      "coverage": 0.2,
+      "brier_on_retained": 0.0013821089543062676
+    },
+    {
+      "coverage": 0.30000000000000004,
+      "brier_on_retained": 0.002752028716109004
+    },
+    {
+      "coverage": 0.4,
+      "brier_on_retained": 0.005241787786822627
+    },
+    {
+      "coverage": 0.5,
+      "brier_on_retained": 0.00813803661855479
+    },
+    {
+      "coverage": 0.6,
+      "brier_on_retained": 0.012244127528544218
+    },
+    {
+      "coverage": 0.7000000000000001,
+      "brier_on_retained": 0.019916332485911726
+    },
+    {
+      "coverage": 0.8,
+      "brier_on_retained": 0.03339275721136183
+    },
+    {
+      "coverage": 0.9,
+      "brier_on_retained": 0.04814376623190823
+    },
+    {
+      "coverage": 1.0,
+      "brier_on_retained": 0.06333525219222204
+    }
+  ],
+  "conformal_set_size_distribution": {
+    "0": 0.0311552247036118,
+    "1": 0.9688447752963882
+  },
+  "conformal_set_coverage": 0.8987225438838342
+}

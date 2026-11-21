@@ -1,0 +1,62 @@
+{
+  "perturbations": [
+    {
+      "perturbation": "none",
+      "level": 0.0,
+      "pr_auc": 0.7605152156124108,
+      "pr_auc_std": 0.0,
+      "brier": 0.06333525219222204
+    },
+    {
+      "perturbation": "missing_mcar",
+      "level": 0.1,
+      "pr_auc": 0.7346182236183291,
+      "pr_auc_std": 0.000424519544255057,
+      "brier": 0.06774848090005171
+    },
+    {
+      "perturbation": "missing_mcar",
+      "level": 0.3,
+      "pr_auc": 0.6852910524899286,
+      "pr_auc_std": 0.0012879106208829201,
+      "brier": 0.08382253786257675
+    },
+    {
+      "perturbation": "missing_mcar",
+      "level": 0.5,
+      "pr_auc": 0.6246486916129655,
+      "pr_auc_std": 0.0039948823432942315,
+      "brier": 0.10844340776069096
+    },
+    {
+      "perturbation": "gaussian_noise",
+      "level": 0.05,
+      "pr_auc": 0.7583190748300318,
+      "pr_auc_std": 0.0005419670879547865,
+      "brier": 0.06340744155241725
+    },
+    {
+      "perturbation": "gaussian_noise",
+      "level": 0.1,
+      "pr_auc": 0.753862069285867,
+      "pr_auc_std": 0.0015895372431437185,
+      "brier": 0.06373796376626703
+    },
+    {
+      "perturbation": "gaussian_noise",
+      "level": 0.2,
+      "pr_auc": 0.7321590311824285,
+      "pr_auc_std": 0.0027811477260455183,
+      "brier": 0.06654005727490479
+    }
+  ],
+  "extreme_values": {
+    "n_injected": 108,
+    "outputs_finite": true,
+    "probabilities_in_unit_interval": true,
+    "anomaly_flag_rate_on_injected": 1.0,
+    "anomaly_flag_rate_on_clean": 0.02450570871623503,
+    "mean_interval_width_injected": 2.4436316119538275,
+    "mean_interval_width_clean": 1.6272187123080843
+  }
+}
