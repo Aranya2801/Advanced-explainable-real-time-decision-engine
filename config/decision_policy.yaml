@@ -1,0 +1,66 @@
+# Decision policy — versioned separately from the model.
+# ML predicts; this policy decides. Changing a cost or rule here changes decisions
+# without retraining, and the version is written into every audit record.
+
+policy_version: "2026.11-r1"
+
+tariff:
+  currency: USD
+  timezone: UTC                    # tariff clock (set to your local tz, e.g. Asia/Kolkata)
+  peak_hours: [17, 18, 19, 20]     # local hours with time-of-use peak price
+  peak_price_per_kwh: 0.34
+  offpeak_price_per_kwh: 0.12
+  demand_charge_per_kw: 0.90       # charged per kW of excess above the peak threshold per event-hour
+
+actions:
+  NO_ACTION:
+    description: "Load is expected to stay within normal range. Nothing to do."
+    inconvenience_cost: 0.0
+    peak_reduction: 0.0
+  SHIFT_FLEXIBLE_LOAD:
+    description: "Delay flexible appliances (dishwasher, laundry, EV charging) by 1-2 hours."
+    inconvenience_cost: 0.06
+    peak_reduction: 0.35
+  REDUCE_LOAD_NOW:
+    description: "Actively reduce consumption now (HVAC setpoint, water heater, EV pause)."
+    inconvenience_cost: 0.20
+    peak_reduction: 0.65
+  INVESTIGATE_ANOMALY:
+    description: "Unusual consumption pattern detected — check appliances / possible fault."
+    inconvenience_cost: 0.0
+    peak_reduction: 0.0
+  HOLD_FOR_REVIEW:
+    description: "System abstains: input data or model reliability is insufficient. Human review."
+    inconvenience_cost: 0.0
+    peak_reduction: 0.0
+
+rules:
+  # Guardrails evaluated BEFORE cost minimisation (ordered by priority).
+  abstain_on_data_quality_failure: true
+  abstain_on_drift_alert_with_low_confidence: 0.35   # abstain if drift alert AND confidence below this
+  anomaly_investigate_percentile: 0.985              # ensemble anomaly percentile triggering investigation
+  max_disruptive_actions_per_day: 6                  # comfort budget for REDUCE_LOAD_NOW per meter/day
+  min_confidence_for_disruptive_action: 0.25
+
+risk_levels:                       # thresholds on risk_score in [0, 1]
+  LOW: 0.0
+  MEDIUM: 0.3
+  HIGH: 0.6
+  CRITICAL: 0.85
+
+counterfactual:
+  levers:
+    reduce_current_load:
+      description: "household load over the past hour (sustained)"
+      # all features that a sustained 1-hour reduction would move together
+      features: [power_mean, power_max, unmetered_kw, intensity_mean, power_lag_1, power_lag_2, power_lag_3,
+                 power_lag_6, power_roll_mean_12, power_ewm_12, load_x_peak, load_x_hours_to_peak]
+      max_reduction: 0.6
+    reduce_flexible_appliances:
+      description: "water-heater / HVAC / EV circuit load (sub-meter 3)"
+      features: [sub3_wh, sub3_share]
+      # removing sub-circuit energy also removes its kW from total-load features
+      coupled_kw_from: sub3_wh
+      kw_per_unit: 0.012           # Wh per 5-min window -> kW  (60 / 1000 / 5)
+      coupled_features: [power_mean, power_max, unmetered_kw, power_ewm_12, power_roll_mean_12]
+      max_reduction: 0.9
