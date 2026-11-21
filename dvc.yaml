@@ -1,0 +1,20 @@
+# Optional data/model versioning pipeline (DVC). The project runs without DVC; use it when
+# you connect real data sources and want content-addressed, remote-backed data versions:
+#   pip install dvc && dvc init && dvc repro
+stages:
+  data:
+    cmd: python scripts/download_data.py --dataset synthetic
+    deps: [scripts/download_data.py, src/decision_engine/simulator, src/decision_engine/ingestion,
+           src/decision_engine/validation, src/decision_engine/preprocessing, src/decision_engine/features,
+           config/streaming_config.yaml, config/features.yaml, config/config.yaml]
+    outs: [data/raw/events.parquet, data/validated/events.parquet, data/processed/windows.parquet,
+           data/features/features.parquet, data/simulated/truth.parquet]
+  train:
+    cmd: python scripts/train.py
+    deps: [data/features/features.parquet, src/decision_engine/models, config/model_config.yaml]
+    outs: [models/registry.json]
+    metrics: [research/results/training_report.json: {cache: false}]
+  research:
+    cmd: python research/experiments/run_all.py
+    deps: [models/registry.json, research/experiments]
+    metrics: [research/results/ablation_and_models.json: {cache: false}]

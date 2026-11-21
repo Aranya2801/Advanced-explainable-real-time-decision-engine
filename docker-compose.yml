@@ -1,0 +1,117 @@
+# Full stack:  docker compose up --build
+#   API        http://localhost:8000/docs
+#   Dashboard  http://localhost:8501
+#   MLflow     http://localhost:5000
+#   Redpanda   localhost:19092 (Kafka API)
+name: decision-engine
+
+x-app: &app
+  build: .
+  image: decision-engine:latest
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-decision_engine}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (cp .env.example .env)}@postgres:5432/${POSTGRES_DB:-decision_engine}
+    REDIS_URL: redis://redis:6379/0
+    KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+    BUS_BACKEND: kafka
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+  volumes:
+    - de-data:/app/data
+    - de-models:/app/models
+    - de-results:/app/research/results
+  restart: unless-stopped
+
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.7
+    command:
+      - redpanda start --mode dev-container --smp 1 --memory 1G --overprovisioned
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+      interval: 10s
+      retries: 10
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-decision_engine}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-decision_engine}
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.16.2
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts
+    ports: ["5000:5000"]
+    volumes: [mlflow-data:/mlflow]
+
+  bootstrap:
+    <<: *app
+    command: ["bootstrap"]
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+      mlflow: {condition: service_started}
+
+  worker:
+    <<: *app
+    command: ["worker"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      redpanda: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  producer:
+    <<: *app
+    command: ["producer"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+      BUS_BACKEND: kafka
+      EVENTS_PER_SECOND: ${EVENTS_PER_SECOND:-10}
+    depends_on:
+      worker: {condition: service_started}
+
+  api:
+    <<: *app
+    command: ["api"]
+    ports: ["8000:8000"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  dashboard:
+    <<: *app
+    command: ["dashboard"]
+    ports: ["8501:8501"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+
+volumes:
+  de-data: {}
+  de-models: {}
+  de-results: {}
+  pg-data: {}
+  mlflow-data: {}

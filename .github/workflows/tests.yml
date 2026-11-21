@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: pytest · ${{ matrix.os }} · py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12"]
+    env:
+      DISABLE_MLFLOW: "1"
+      LOG_JSON: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - name: macOS OpenMP (LightGBM / XGBoost)
+        if: runner.os == 'macOS'
+        run: brew install libomp
+      - run: pip install -e ".[dev,dashboard]"
+      - name: Unit + integration + e2e
+        run: pytest --cov --cov-report=xml -m "not kafka"
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        with: {name: coverage, path: coverage.xml}
+
+  kafka-integration:
+    name: Kafka integration (Redpanda service)
+    runs-on: ubuntu-latest
+    env:
+      KAFKA_BOOTSTRAP_SERVERS: localhost:19092
+      DISABLE_MLFLOW: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Redpanda
+        run: |
+          docker run -d --name rp -p 19092:19092 docker.redpanda.com/redpandadata/redpanda:v24.2.7 \
+            redpanda start --mode dev-container --smp 1 --kafka-addr 0.0.0.0:19092 --advertise-kafka-addr localhost:19092
+          for i in $(seq 1 30); do docker exec rp rpk cluster health | grep -q 'Healthy:.*true' && break; sleep 2; done
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev,kafka]"
+      - run: pytest -m kafka tests/integration/test_streaming.py
