@@ -1,0 +1,45 @@
+# Model benchmarking, champion training, uncertainty and anomaly configuration.
+
+benchmark:
+  classifiers: [logistic_regression, random_forest, hist_gradient_boosting, lightgbm, xgboost, mlp]
+  regressors: [persistence, seasonal_naive, ridge, random_forest, lightgbm]
+  primary_metric: pr_auc          # positive class is rare -> PR-AUC is more informative than ROC-AUC
+  equivalence_margin: 0.01        # PR-AUC gaps below this are within fold-to-fold noise -> treated as ties
+  tie_break: brier                # among ties prefer the best proper scoring rule (calibration + sharpness)
+
+champion:
+  classifier: auto                # "auto" = best primary_metric from walk-forward benchmark
+  regressor: lightgbm
+  calibration: auto               # auto | isotonic | sigmoid | none (auto = out-of-time log-loss on calibration slice)
+  ensemble_members: 5             # bootstrap LightGBM members -> epistemic uncertainty
+  feature_groups: [base]          # [base] or [base, anomaly] — chosen from the ablation study
+
+lightgbm:
+  n_estimators: 400
+  learning_rate: 0.04
+  num_leaves: 31
+  min_child_samples: 40
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  verbose: -1
+
+conformal:
+  alpha: 0.1                      # 90% target coverage
+  adaptive: true                  # Adaptive Conformal Inference (Gibbs & Candès, 2021)
+  aci_gamma: 0.005
+
+anomaly:
+  # cusum removed from the default ensemble: leave-one-out on the calibration period showed it
+  # dilutes the ensemble (cal PR-AUC 0.235 -> 0.415 without it). Still implemented & benchmarked.
+  detectors: [robust_zscore, isolation_forest, lof, autoencoder]
+  isolation_forest: { n_estimators: 200, contamination: auto }
+  lof: { n_neighbors: 35 }
+  autoencoder: { hidden_layers: [16, 4, 16], max_iter: 300 }
+  cusum: { k: 0.5, h: 6.0 }
+  ensemble: mean_percentile       # mean_percentile | max_percentile
+
+promotion:
+  min_improvement: 0.002          # candidate must beat champion PR-AUC by this margin
+  max_ece_regression: 0.01        # and must not worsen calibration by more than this
