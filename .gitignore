@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Generated data (reproducible with `make data`) — keep folder skeleton
+data/**/*.parquet
+data/*.db
+data/*.db-*
+data/lineage.jsonl
+data/build_report.json
+data/spool/
+data/external/*
+!data/**/.gitkeep
+
+# Models / tracking (reproducible with `make train`)
+models/v*/
+models/registry.json
+mlruns/
+artifacts/runs/
+logs/*
+!logs/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip

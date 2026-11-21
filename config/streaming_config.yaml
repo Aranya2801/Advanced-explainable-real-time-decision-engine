@@ -1,0 +1,48 @@
+# Synthetic event generator + message bus configuration.
+
+simulator:
+  meters: ["meter-001", "meter-002", "meter-003"]
+  start_time: "2026-01-05T00:00:00Z"   # a Monday
+  events_per_second: 10                 # real-time throttle for live replay (0 = as fast as possible)
+  seed: 7
+
+  # physical model
+  base_load_kw: [0.55, 0.75, 0.45]      # per-meter standby/base load
+  household_scale: [1.0, 1.25, 0.85]
+  nominal_voltage: 240.0
+  noise_std: 0.06
+  trend_per_day: 0.0015                 # slow multiplicative growth
+  seasonality:
+    daily: true
+    weekly: true
+    annual: true
+
+  # data pathologies (all rates are per event unless noted)
+  anomaly_rate: 0.0015                  # point spikes
+  collective_anomaly_rate: 0.00015      # start of a sustained abnormal episode (per event)
+  collective_anomaly_minutes: [30, 120]
+  sensor_error_rate: 0.0008             # physically impossible readings (negative / frozen voltage)
+  missing_rate: 0.01                    # individual fields set to null
+  dropped_event_rate: 0.003             # event never arrives
+  duplicate_rate: 0.005
+  late_event_rate: 0.01
+  max_delay_minutes: 25                 # some late events exceed allowed lateness on purpose
+  rare_event_rate: 0.00002              # e.g. grid brown-out affecting voltage on all meters
+
+  concept_drift:
+    enabled: true
+    start_day: 45                       # an EV charger is installed: new evening/night load
+    ev_charger_kw: 2.4
+    meters: ["meter-002"]
+  distribution_shift:
+    enabled: true
+    start_day: 52                       # voltage regime change (new transformer tap)
+    voltage_offset: -6.0
+
+bus:
+  backend: memory                       # memory | kafka (overridden by BUS_BACKEND env)
+  topics:
+    raw: energy.events.raw
+    quarantine: energy.events.quarantine
+    decisions: energy.decisions
+  consumer_group: decision-engine-worker
