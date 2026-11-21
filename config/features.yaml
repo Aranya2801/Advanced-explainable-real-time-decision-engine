@@ -1,0 +1,81 @@
+# Central feature registry (feature store metadata).
+# The training pipeline asserts that the columns produced by
+# decision_engine.features.transformers exactly match the "base" + "anomaly" groups here.
+# leakage_risk: none | low | medium | high  (high features are never allowed into models)
+
+feature_set_version: "fs-1.4.0"
+entity: meter_id
+timestamp: window_start
+window_minutes: 5
+max_lookback_windows: 2016
+
+defaults: &d
+  dtype: float64
+  source: window_aggregates
+  missing_strategy: "native NaN (tree models); median imputation (linear / neural)"
+  leakage_risk: none
+  version: 1
+  group: base
+  actionable: false
+
+features:
+  # ---------------- current window aggregates
+  - {<<: *d, name: power_mean, transformation: "mean(global_active_power) over window", meaning: "Average household load in the current 5-min window (kW)", actionable: true}
+  - {<<: *d, name: power_max, transformation: "max(global_active_power)", meaning: "Peak minute load in window (kW)", actionable: true}
+  - {<<: *d, name: power_std, transformation: "sample std(global_active_power)", meaning: "Within-window load variability"}
+  - {<<: *d, name: reactive_mean, transformation: "mean(global_reactive_power)", meaning: "Reactive power — inductive appliances (motors, compressors)"}
+  - {<<: *d, name: voltage_mean, transformation: "mean(voltage)", meaning: "Grid voltage level; sags with local load"}
+  - {<<: *d, name: intensity_mean, transformation: "mean(global_intensity)", meaning: "Current draw (A)", actionable: true}
+  - {<<: *d, name: sub1_wh, transformation: "mean(sub_metering_1) * window_minutes", meaning: "Kitchen circuit energy (Wh)"}
+  - {<<: *d, name: sub2_wh, transformation: "mean(sub_metering_2) * window_minutes", meaning: "Laundry circuit energy (Wh)"}
+  - {<<: *d, name: sub3_wh, transformation: "mean(sub_metering_3) * window_minutes", meaning: "Water-heater / HVAC / EV circuit energy (Wh)", actionable: true}
+  - {<<: *d, name: sub3_share, source: derived, transformation: "sub3 kW / power_mean, clipped [0,1]", meaning: "Share of load from flexible thermal / EV circuit", actionable: true}
+  - {<<: *d, name: unmetered_kw, source: derived, transformation: "power_mean - sum(sub-meters) kW", meaning: "Load not covered by sub-meters (lighting, electronics, fridge)"}
+  - {<<: *d, name: completeness, source: derived, transformation: "event_count / window_minutes", meaning: "Fraction of expected readings received — data-quality signal", missing_strategy: "0 when window empty"}
+  # ---------------- lags (strictly past windows)
+  - {<<: *d, name: power_lag_1, source: derived, transformation: "power_mean.shift(1)", meaning: "Load 5 min ago", actionable: true}
+  - {<<: *d, name: power_lag_2, source: derived, transformation: "power_mean.shift(2)", meaning: "Load 10 min ago", actionable: true}
+  - {<<: *d, name: power_lag_3, source: derived, transformation: "power_mean.shift(3)", meaning: "Load 15 min ago"}
+  - {<<: *d, name: power_lag_6, source: derived, transformation: "power_mean.shift(6)", meaning: "Load 30 min ago"}
+  - {<<: *d, name: power_lag_12, source: derived, transformation: "power_mean.shift(12)", meaning: "Load 1 h ago"}
+  - {<<: *d, name: power_lag_288, source: derived, transformation: "power_mean.shift(288)", meaning: "Load at the same time yesterday", leakage_risk: low}
+  - {<<: *d, name: power_lag_2016, source: derived, transformation: "power_mean.shift(2016)", meaning: "Load at the same time last week", leakage_risk: low}
+  - {<<: *d, name: baseline_same_time_7d, source: derived, transformation: "mean(shift(288*k), k=1..7)", meaning: "7-day same-time-of-day historical baseline"}
+  # ---------------- rolling statistics / smoothing
+  - {<<: *d, name: power_roll_mean_12, source: derived, transformation: "rolling(12).mean()", meaning: "Last-hour average load", actionable: true}
+  - {<<: *d, name: power_roll_std_12, source: derived, transformation: "rolling(12).std()", meaning: "Last-hour load variability"}
+  - {<<: *d, name: power_roll_mean_36, source: derived, transformation: "rolling(36).mean()", meaning: "Last-3h average load"}
+  - {<<: *d, name: power_roll_mean_288, source: derived, transformation: "rolling(288).mean()", meaning: "Last-24h average load"}
+  - {<<: *d, name: power_roll_std_288, source: derived, transformation: "rolling(288).std()", meaning: "Last-24h load variability"}
+  - {<<: *d, name: power_roll_max_288, source: derived, transformation: "rolling(288).max()", meaning: "Max window load in last 24h"}
+  - {<<: *d, name: power_roll_mean_2016, source: derived, transformation: "rolling(2016, min_periods=288).mean()", meaning: "Weekly average load (slow baseline / trend level)"}
+  - {<<: *d, name: power_ewm_12, source: derived, transformation: "ewm(span=12, adjust=False)", meaning: "Exponentially smoothed load (Holt-style level)", actionable: true}
+  # ---------------- dynamics
+  - {<<: *d, name: power_diff_1, source: derived, transformation: "diff(1)", meaning: "Rate of change of load (kW / 5 min)"}
+  - {<<: *d, name: power_pct_change_12, source: derived, transformation: "power_mean / roll_mean_12.shift(1) - 1", meaning: "Relative jump vs. last hour"}
+  - {<<: *d, name: power_volatility_12, source: derived, transformation: "diff().rolling(12).std()", meaning: "Volatility of load changes"}
+  - {<<: *d, name: power_trend_slope_12, source: derived, transformation: "rolling OLS slope over 12 windows", meaning: "Trend strength / direction over last hour"}
+  - {<<: *d, name: power_switch_freq_12, source: derived, transformation: "count(sign changes of diff) over 12 windows", meaning: "Appliance cycling frequency (frequency-domain proxy)"}
+  # ---------------- baselines / contextual deviation
+  - {<<: *d, name: dev_from_yesterday, source: derived, transformation: "power_mean - power_lag_288", meaning: "Deviation from same time yesterday"}
+  - {<<: *d, name: voltage_dev_24h, group: auxiliary, source: derived, transformation: "voltage_mean - rolling(288).mean(voltage_mean)", meaning: "Voltage deviation from its own 24h level — anomaly-detector input only (collinear with voltage_mean; made linear models brittle under covariate shift, see ablation)"}
+  - {<<: *d, name: zscore_24h, source: derived, transformation: "(power_mean - roll_mean_288) / roll_std_288", meaning: "How unusual current load is relative to the last day"}
+  # ---------------- calendar / tariff context
+  - {<<: *d, name: hour_sin, source: calendar, transformation: "sin(2π·hour/24)", meaning: "Time of day (cyclical)", missing_strategy: never missing}
+  - {<<: *d, name: hour_cos, source: calendar, transformation: "cos(2π·hour/24)", meaning: "Time of day (cyclical)", missing_strategy: never missing}
+  - {<<: *d, name: dow_sin, source: calendar, transformation: "sin(2π·dow/7)", meaning: "Day of week (cyclical)", missing_strategy: never missing}
+  - {<<: *d, name: dow_cos, source: calendar, transformation: "cos(2π·dow/7)", meaning: "Day of week (cyclical)", missing_strategy: never missing}
+  - {<<: *d, name: is_weekend, source: calendar, transformation: "dow >= 5", meaning: "Weekend indicator", missing_strategy: never missing}
+  - {<<: *d, name: is_peak_tariff, source: decision_policy.tariff, transformation: "hour in peak_hours", meaning: "Inside time-of-use peak price period", missing_strategy: never missing}
+  - {<<: *d, name: hours_to_peak, source: decision_policy.tariff, transformation: "(peak_start - hour) mod 24, 0 inside peak", meaning: "Hours until next peak-tariff period", missing_strategy: never missing}
+  # ---------------- interactions
+  - {<<: *d, name: load_x_peak, source: derived, transformation: "power_roll_mean_12 * is_peak_tariff", meaning: "Recent load during peak tariff"}
+  - {<<: *d, name: load_x_hours_to_peak, source: derived, transformation: "power_ewm_12 / (1 + hours_to_peak)", meaning: "Load pressure approaching the peak period"}
+  # ---------------- anomaly-derived (ablation group; fitted on train split only)
+  - {<<: *d, name: anomaly_score, group: anomaly, source: anomaly_ensemble, transformation: "mean ECDF percentile of detector scores", meaning: "How anomalous the current window is (0..1)", leakage_risk: low}
+  - {<<: *d, name: anomaly_iforest_pct, group: anomaly, source: anomaly_ensemble, transformation: "IsolationForest score percentile", meaning: "Multivariate isolation-based outlierness", leakage_risk: low}
+  - {<<: *d, name: anomaly_cusum_pct, group: anomaly, source: anomaly_ensemble, transformation: "CUSUM statistic percentile", meaning: "Sustained level-shift evidence", leakage_risk: low}
+
+# Feature subsets used by the research ablation study
+ablation_sets:
+  raw: [power_mean, power_max, power_std, reactive_mean, voltage_mean, intensity_mean, sub1_wh, sub2_wh, sub3_wh, hour_sin, hour_cos, dow_sin, dow_cos, is_weekend]
