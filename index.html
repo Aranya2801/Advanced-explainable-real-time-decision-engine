@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Engine · live demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚡%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Replay of the Advanced Explainable Real-Time Decision Engine: 3,000 meter events, 591 audited decisions with SHAP factors, conformal intervals and counterfactuals.">
+<style>
+  :root {
+    --ink: #262730; --muted: #6b6e7a; --line: #e4e5ea; --bg: #fff; --side: #f6f6f8;
+    --green: #0fa36b; --green-soft: #b9e4d4; --orange: #f2711c; --blue: #2f5bd8;
+    --amber: #c98a00; --red: #d0353f; --violet: #7b5cc4;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 15px/1.5 "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--blue); }
+  .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  aside { background: var(--side); border-right: 1px solid var(--line); padding: 28px 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  aside h1 { font-size: 19px; margin: 0 0 4px; }
+  aside .sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+  aside label { display: block; font-size: 13px; color: var(--muted); margin: 16px 0 6px; }
+  select, button { font: inherit; color: inherit; }
+  select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .controls { display: flex; gap: 6px; margin-top: 8px; }
+  button { border: 1px solid #d5d6dc; background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--red); color: var(--red); }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.primary:hover { background: #000; color: #fff; }
+  input[type=range] { width: 100%; accent-color: var(--red); }
+  .clock { font-family: var(--mono); font-size: 13px; margin-top: 6px; }
+  .modelbox { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
+  .modelbox code { font-family: var(--mono); background: #ebebef; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .modelbox p { margin: 4px 0; }
+  main { padding: 30px 44px 60px; max-width: 1240px; min-width: 0; }
+  .notice { background: #fff8e6; border: 1px solid #f1dfa8; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 22px; }
+  h2 { font-size: 26px; margin: 34px 0 10px; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 17px; margin: 0 0 10px; }
+  .lede { color: var(--muted); margin: -4px 0 16px; }
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .k { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .card .v { font-size: 23px; font-weight: 700; margin: 4px 0 2px; line-height: 1.2; }
+  .card .s { font-size: 12px; color: var(--muted); }
+  .todo { margin: 12px 0 0; }
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 30px; margin-top: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); flex-wrap: wrap; margin-top: 4px; }
+  .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+  ul.why { padding-left: 18px; margin: 0 0 14px; font-size: 14px; }
+  ul.why li { margin-bottom: 6px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; color: #fff; margin-right: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; background: #fafafb; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .feed { max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .feed tr { cursor: pointer; }
+  .feed tr:hover td { background: #f7f7fa; }
+  .feed tr.sel td { background: #fff1f1; }
+  .hash { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .small { font-size: 13px; color: var(--muted); }
+  .stat { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 5px 0; font-size: 14px; }
+  .stat b { font-variant-numeric: tabular-nums; }
+  footer { margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .menu-btn { display: none; }
+  @media (max-width: 980px) {
+    .app { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; }
+    main { padding: 22px 18px 50px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>⚡ Decision Engine</h1>
+    <p class="sub">Explainable real-time decision intelligence</p>
+
+    <label for="meter">Meter</label>
+    <select id="meter"></select>
+
+    <label for="scrub">Stream clock</label>
+    <input type="range" id="scrub" min="0" max="0" value="0">
+    <div class="clock" id="clock">–</div>
+    <div class="controls">
+      <button class="primary" id="play">▶ Play</button>
+      <select id="speed" style="width:auto">
+        <option value="900">1×</option>
+        <option value="350" selected>3×</option>
+        <option value="120">8×</option>
+      </select>
+      <button id="end" title="Jump to the end">⇥</button>
+    </div>
+
+    <div class="modelbox" id="modelbox"></div>
+  </aside>
+
+  <main>
+    <div class="notice">
+      This page has no server behind it. It replays the output of one real run of the pipeline
+      (<code>make data</code>, <code>make train</code>, <code>make run</code>): 3,000 simulated meter events,
+      591 decisions, each with its SHAP factors, conformal interval, counterfactuals and audit hash.
+      Press Play to stream them, or click any row in the decision feed.
+      To run the full stack (FastAPI, Streamlit, Redpanda, MLflow) see the
+      <a href="https://github.com/Aranya2801/Advanced-explainable-real-time-decision-engine#quick-start">quick start</a>.
+    </div>
+
+    <h2>Today</h2>
+    <p class="lede">The latest decision for the selected meter at the current stream time.</p>
+    <div class="cards" id="cards"></div>
+    <p class="todo" id="todo"></p>
+
+    <div class="grid2">
+      <div>
+        <h3>Load, forecast and uncertainty</h3>
+        <div id="chart"></div>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i>observed load (kW)</span>
+          <span><i style="background:var(--orange)"></i>next-hour forecast</span>
+          <span><i style="background:#fcd9bf;height:9px"></i>90% conformal interval</span>
+          <span><i style="border-top:2px dashed var(--ink);height:0"></i>peak threshold</span>
+        </div>
+      </div>
+      <div>
+        <h3>Why?</h3>
+        <div id="pills"></div>
+        <ul class="why" id="why"></ul>
+        <h3>Local SHAP contributions <span class="small">(log-odds of peak)</span></h3>
+        <div id="shap"></div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:26px">
+      <div>
+        <h3>What would change it?</h3>
+        <div id="cf" class="small"></div>
+      </div>
+      <div>
+        <h3>Historical comparison</h3>
+        <div id="evidence"></div>
+      </div>
+      <div>
+        <h3>Latency for this decision</h3>
+        <div id="latency"></div>
+      </div>
+    </div>
+
+    <h2>Decision feed</h2>
+    <p class="lede">Every decision made so far on the stream clock, newest first. <span id="feedcount"></span></p>
+    <div class="feed"><table><thead><tr><th>window</th><th>meter</th><th>decision</th><th>action</th><th class="num">P(peak)</th><th class="num">confidence</th><th class="num">anomaly</th></tr></thead><tbody id="feed"></tbody></table></div>
+
+    <h2>Model &amp; data health</h2>
+    <div class="grid3">
+      <div><h3>Hold-out (offline)</h3><div id="offline"></div></div>
+      <div><h3>Online, resolved outcomes</h3><div id="online"></div></div>
+      <div><h3>Drift &amp; data quality</h3><div id="drift"></div></div>
+    </div>
+
+    <h2>Audit chain</h2>
+    <p class="lede">Each decision is written to an append-only log; every entry stores the hash of the one before it, so an edit anywhere breaks the chain.</p>
+    <table><thead><tr><th>time (UTC)</th><th>action</th><th>decision id</th><th>prev hash</th><th>hash</th></tr></thead><tbody id="audit"></tbody></table>
+
+    <footer>
+      Built from <a href="https://github.com/Aranya2801/Advanced-explainable-real-time-decision-engine">Aranya2801/Advanced-explainable-real-time-decision-engine</a>.
+      Data is synthetic, generated by the project's simulator. Regenerate this page with <code>python scripts/export_live_demo.py</code>.
+    </footer>
+  </main>
+</div>
+
+<script>
+const COLORS = { NO_ACTION: "#0fa36b", HOLD_FOR_REVIEW: "#c98a00", SHIFT_FLEXIBLE_LOAD: "#f2711c", REDUCE_LOAD_NOW: "#d0353f", INVESTIGATE_ANOMALY: "#7b5cc4" };
+const RISK = { LOW: "#0fa36b", MEDIUM: "#c98a00", HIGH: "#d0353f" };
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 2) => (x === null || x === undefined || Number.isNaN(x)) ? "–" : Number(x).toFixed(d);
+const pct = (x, d = 0) => (x === null || x === undefined) ? "–" : (100 * x).toFixed(d) + "%";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const title = (a) => a.toLowerCase().split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+const tparse = (s) => new Date(s.length <= 16 ? s + ":00Z" : s.replace(" ", "T").replace(/\.\d+$/, "").replace(/(\d)$/, "$1Z"));
+const hhmm = (d) => d.toISOString().slice(11, 16);
+const dayTime = (d) => d.toISOString().slice(5, 10) + " " + hhmm(d);
+
+let D, ticks = [], clockIdx = 0, meter = null, selectedId = null, timer = null;
+
+fetch("data.json").then((r) => r.json()).then((data) => {
+  D = data;
+  for (const d of D.decisions) d._t = tparse(d.window_start);
+  for (const m in D.series) D.series[m] = D.series[m].map(([t, v]) => [tparse(t), v]);
+  ticks = [...new Set(D.decisions.map((d) => d._t.getTime()))].sort((a, b) => a - b);
+  const meters = Object.keys(D.series).sort();
+  $("meter").innerHTML = meters.map((m) => `<option>${m}</option>`).join("");
+  meter = meters[0];
+  $("scrub").max = ticks.length - 1;
+  clockIdx = Math.min(36, ticks.length - 1);
+  $("scrub").value = clockIdx;
+  staticPanels();
+  render();
+  play();
+}).catch((e) => { $("cards").innerHTML = `<p>Could not load data.json (${esc(e)}).</p>`; });
+
+$("meter").onchange = (e) => { meter = e.target.value; selectedId = null; render(); };
+$("scrub").oninput = (e) => { pause(); clockIdx = +e.target.value; selectedId = null; render(); };
+$("play").onclick = () => (timer ? pause() : play());
+$("end").onclick = () => { pause(); clockIdx = ticks.length - 1; $("scrub").value = clockIdx; selectedId = null; render(); };
+$("speed").onchange = () => { if (timer) { pause(); play(); } };
+
+function play() {
+  if (clockIdx >= ticks.length - 1) clockIdx = 0;
+  $("play").textContent = "❚❚ Pause";
+  timer = setInterval(() => {
+    if (clockIdx >= ticks.length - 1) return pause();
+    clockIdx++; $("scrub").value = clockIdx; selectedId = null; render();
+  }, +$("speed").value);
+}
+function pause() { clearInterval(timer); timer = null; $("play").textContent = "▶ Play"; }
+
+function visible() { const now = ticks[clockIdx]; return D.decisions.filter((d) => d._t.getTime() <= now); }
+
+function current() {
+  const vis = visible();
+  if (selectedId) { const s = vis.find((d) => d.decision_id === selectedId); if (s) return s; }
+  const mine = vis.filter((d) => d.meter_id === meter);
+  return mine[mine.length - 1];
+}
+
+function render() {
+  const now = new Date(ticks[clockIdx]);
+  $("clock").textContent = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+  const d = current();
+  if (!d) return;
+  if (d.meter_id !== meter) { meter = d.meter_id; $("meter").value = meter; }
+  const p = d.prediction, col = COLORS[d.recommended_action] || "#262730";
+
+  $("cards").innerHTML = [
+    ["Recommendation", `<span style="color:${col}">${title(d.recommended_action)}</span>`, d.decision],
+    ["Risk", `<span style="color:${RISK[d.risk_level] || "inherit"}">${fmt(d.risk_score)}</span>`, d.risk_level],
+    ["P(peak next hour)", pct(p.peak_probability), "calibrated probability"],
+    ["Confidence", fmt(d.confidence), "trust in this decision"],
+    ["Next-hour load", fmt(p.forecast_kw) + " kW", `90% interval ${fmt(p.interval_low_kw)}–${fmt(p.interval_high_kw)} kW`],
+  ].map(([k, v, s]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+  $("todo").innerHTML = `<b>What to do:</b> ${esc(d.action_description || "")} <span class="small">· ${esc(d.meter_id)}, window ${dayTime(d._t)}</span>`;
+
+  $("pills").innerHTML = `<span class="pill" style="background:${col}">${esc(d.recommended_action)}</span>` +
+    `<span class="pill" style="background:${RISK[d.risk_level] || "#888"}">${esc(d.risk_level)}</span>` +
+    (d.is_anomalous ? `<span class="pill" style="background:var(--violet)">ANOMALOUS</span>` : "") +
+    (d.drift_status !== "OK" ? `<span class="pill" style="background:#8a8d99">drift ${esc(d.drift_status)}</span>` : "");
+  $("why").innerHTML = (d.reasoning || []).map((r) => `<li>${esc(r)}</li>`).join("");
+  $("shap").innerHTML = shapChart(d.top_factors || []);
+
+  $("cf").innerHTML = (d.counterfactuals || []).map((c) =>
+    `<p style="margin:0 0 10px"><b style="color:var(--ink)">${esc(c.description)}</b><br>${esc(c.statement)}</p>`).join("") || "No counterfactuals for this decision.";
+
+  const ev = d.historical_evidence || {};
+  $("evidence").innerHTML = ev.k ? `
+    <div class="stat"><span>similar past situations</span><b>${ev.k}</b></div>
+    <div class="stat"><span>how often a peak followed</span><b>${pct(ev.peak_rate_among_similar)}</b></div>
+    <div class="stat"><span>their mean next-hour load</span><b>${fmt(ev.mean_future_load_kw)} kW</b></div>
+    <table style="margin-top:8px"><thead><tr><th>closest match</th><th class="num">peak</th><th class="num">kW</th></tr></thead><tbody>
+    ${(ev.examples || []).map((e) => `<tr><td>${esc(String(e.window_start).slice(0, 16))}</td><td class="num">${e.peak}</td><td class="num">${fmt(e.future_kw)}</td></tr>`).join("")}
+    </tbody></table>` : `<p class="small">No evidence recorded.</p>`;
+
+  const lat = d.latency_ms || {};
+  $("latency").innerHTML = Object.entries(lat).filter(([k]) => k !== "total_ms")
+    .map(([k, v]) => `<div class="stat"><span>${esc(k.replace("_ms", ""))}</span><b>${fmt(v, 1)} ms</b></div>`).join("") +
+    `<div class="stat"><span><b>total</b></span><b>${fmt(lat.total_ms, 1)} ms</b></div>` +
+    (d.outcome && d.outcome.future_kw !== null ? `<p class="small" style="margin-top:10px">Actual next-hour load turned out to be <b>${fmt(d.outcome.future_kw)} kW</b> (${d.outcome.peak ? "a peak" : "no peak"}).</p>` : "");
+
+  $("chart").innerHTML = loadChart(d);
+  renderFeed(d);
+}
+
+function shapChart(f) {
+  if (!f.length) return "";
+  // label column | bar area | value column, so long bars never run into text
+  const W = 460, rowH = 26, L = 196, V = 48, H = f.length * rowH + 26;
+  const lo = Math.min(0, ...f.map((x) => x.shap_value)), hi = Math.max(0, ...f.map((x) => x.shap_value));
+  const span = Math.max(hi - lo, 0.01), sc = (W - L - V - 8) / span, zero = L + (-lo) * sc;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="SHAP contributions">`;
+  f.forEach((x, i) => {
+    const y = i * rowH + 4, w = Math.abs(x.shap_value) * sc, pos = x.shap_value > 0;
+    const fill = i === 0 ? (pos ? "#d0353f" : "#0fa36b") : (pos ? "#f3b9bd" : "#b9e4d4");
+    s += `<text x="${L - 8}" y="${y + 14}" text-anchor="end" font-size="11.5" fill="#6b6e7a">${esc(x.feature)} = ${fmt(x.value, 3)}</text>`;
+    s += `<rect x="${pos ? zero : zero - w}" y="${y}" width="${Math.max(w, 1)}" height="${rowH - 7}" fill="${fill}" rx="2"/>`;
+    s += `<text x="${W}" y="${y + 14}" text-anchor="end" font-size="11" fill="#262730">${pos ? "+" : ""}${fmt(x.shap_value)}</text>`;
+  });
+  s += `<line x1="${zero}" x2="${zero}" y1="0" y2="${H - 20}" stroke="#262730" stroke-width="1"/>`;
+  s += `<text x="${L}" y="${H - 4}" font-size="10.5" fill="#6b6e7a">← lowers peak risk</text><text x="${W - V}" y="${H - 4}" text-anchor="end" font-size="10.5" fill="#6b6e7a">raises peak risk →</text>`;
+  return s + "</svg>";
+}
+
+function loadChart(d) {
+  const now = ticks[clockIdx], span = 12 * 3600e3;
+  const t0 = Math.max(D.series[d.meter_id][0][0].getTime(), now - span), t1 = Math.max(now + 3600e3, t0 + 3600e3);
+  const obs = D.series[d.meter_id].filter(([t]) => t.getTime() >= t0 && t.getTime() <= now);
+  const preds = D.decisions.filter((x) => x.meter_id === d.meter_id && x._t.getTime() >= t0 - 1800e3 && x._t.getTime() <= now);
+  const W = 700, H = 300, L = 36, R = 10, T = 10, B = 26;
+  const thr = d.prediction.peak_threshold_kw;
+  const ymax = Math.max(thr * 1.15, ...obs.map((o) => o[1]), ...preds.map((p) => p.prediction.interval_high_kw)) * 1.05;
+  const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (v) => T + (1 - v / ymax) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Observed load and forecast">`;
+  for (let v = 0; v <= ymax; v += ymax > 6 ? 2 : 1) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#6b6e7a">${v}</text>`;
+  const hour = 3600e3;
+  for (let t = Math.ceil(t0 / (2 * hour)) * 2 * hour; t <= t1; t += 2 * hour) s += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#6b6e7a">${hhmm(new Date(t))}</text>`;
+  const pt = (p) => p._t.getTime() + 1800e3;
+  if (preds.length > 1) {
+    const up = preds.map((p) => `${X(pt(p))},${Y(p.prediction.interval_high_kw)}`);
+    const lo = preds.slice().reverse().map((p) => `${X(pt(p))},${Y(Math.max(0, p.prediction.interval_low_kw))}`);
+    s += `<polygon points="${up.concat(lo).join(" ")}" fill="#fcd9bf" opacity=".75"/>`;
+    s += `<polyline points="${preds.map((p) => `${X(pt(p))},${Y(p.prediction.forecast_kw)}`).join(" ")}" fill="none" stroke="#f2711c" stroke-width="2"/>`;
+  }
+  if (obs.length > 1) s += `<polyline points="${obs.map(([t, v]) => `${X(t.getTime())},${Y(v)}`).join(" ")}" fill="none" stroke="#2f5bd8" stroke-width="1.4"/>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${Y(thr)}" y2="${Y(thr)}" stroke="#262730" stroke-dasharray="6 5"/><text x="${W - R}" y="${Y(thr) - 5}" text-anchor="end" font-size="11" fill="#6b6e7a">peak threshold ${fmt(thr)} kW</text>`;
+  for (const p of preds) if (p.recommended_action !== "NO_ACTION") s += `<circle cx="${X(pt(p))}" cy="${Y(p.prediction.forecast_kw)}" r="3.5" fill="${COLORS[p.recommended_action]}"><title>${esc(p.decision)} · ${esc(p.recommended_action)}</title></circle>`;
+  s += `<line x1="${X(now)}" x2="${X(now)}" y1="${T}" y2="${H - B}" stroke="#d0353f" stroke-width="1"/><text x="${X(now) + 4}" y="${T + 10}" font-size="11" fill="#d0353f">now</text>`;
+  const sel = d._t.getTime() + 1800e3;
+  if (sel >= t0) s += `<circle cx="${X(sel)}" cy="${Y(d.prediction.forecast_kw)}" r="5" fill="none" stroke="#262730" stroke-width="1.5"/>`;
+  return s + "</svg>";
+}
+
+function renderFeed(d) {
+  const vis = visible().slice().reverse();
+  $("feedcount").textContent = `${vis.length} of ${D.decisions.length} decisions so far.`;
+  $("feed").innerHTML = vis.map((x) =>
+    `<tr data-id="${x.decision_id}" class="${x.decision_id === d.decision_id ? "sel" : ""}">
+      <td>${dayTime(x._t)}</td><td>${esc(x.meter_id)}</td>
+      <td>${esc(x.decision)}</td>
+      <td style="color:${COLORS[x.recommended_action] || "inherit"};font-weight:600">${esc(x.recommended_action)}</td>
+      <td class="num">${pct(x.prediction.peak_probability, 1)}</td><td class="num">${fmt(x.confidence)}</td>
+      <td class="num">${fmt(x.anomaly_score)}</td></tr>`).join("");
+  for (const tr of $("feed").querySelectorAll("tr")) tr.onclick = () => { pause(); selectedId = tr.dataset.id; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+}
+
+function staticPanels() {
+  const m = D.model[0], mm = m.meta.metrics, c = mm.classification_calibrated, r = mm.regression, ac = mm.interval_adaptive_conformal;
+  $("modelbox").innerHTML = `<p><b>Model</b> <code>${esc(m.version)}</code></p><p>${esc(m.classifier)} · ${esc(m.status)}</p>
+    <p class="small">policy ${esc(D.decisions[0].policy_version)}<br>features ${esc(D.decisions[0].feature_version)}</p>`;
+  const row = (k, v) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`;
+  $("offline").innerHTML = row("PR-AUC", fmt(c.pr_auc, 3)) + row("ROC-AUC", fmt(c.roc_auc, 3)) + row("ECE (calibrated)", fmt(c.ece, 3)) +
+    row("F1 at threshold " + fmt(c.threshold), fmt(c.f1, 3)) + row("forecast MAE", fmt(r.mae, 3) + " kW") +
+    row("MASE vs persistence", fmt(r.mase_vs_persistence, 2)) + row("adaptive conformal coverage", pct(ac.coverage, 1) + " (target 90%)") +
+    `<p class="small">${Number(c.n).toLocaleString()} hold-out windows</p>`;
+  const o = D.online;
+  $("online").innerHTML = row("resolved decisions", o.n) + row("accuracy", pct(o.classification.accuracy, 1)) + row("Brier", fmt(o.classification.brier, 3)) +
+    row("forecast MAE", fmt(o.regression.mae, 3) + " kW") + row("interval coverage", pct(o.interval_coverage, 1)) + row("concept-drift alarms", o.concept_drift_alarms) +
+    `<p class="small">Labels arrive an hour after each decision, when the real load is known.</p>`;
+  const dr = D.drift.report, flagged = dr.features.filter((f) => f.status !== "OK");
+  const dq = D.dq.report;
+  $("drift").innerHTML = row("overall drift", D.drift.overall) + flagged.map((f) => row(esc(f.feature), `${f.status} · PSI ${fmt(f.psi)}`)).join("") +
+    row("events checked", dq.events_seen.toLocaleString()) + row("invalid rate", pct(dq.invalid_rate, 2)) + row("duplicates / late dropped", `${dq.duplicates} / ${dq.late_dropped}`) +
+    row("quarantined", D.quarantine.length + " (" + esc([...new Set(D.quarantine.map((q) => q.reason))].join(", ")) + ")");
+  $("audit").innerHTML = D.audit.map((a) => `<tr><td>${esc(String(a.ts).slice(0, 19))}</td><td>${esc(a.action)}</td><td class="hash">${esc(String(a.entity_id).slice(0, 12))}…</td>
+    <td class="hash">${esc(String(a.prev_hash || "").slice(0, 16))}…</td><td class="hash">${esc(String(a.hash).slice(0, 16))}…</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
