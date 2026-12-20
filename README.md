@@ -1,5 +1,6 @@
 # Advanced Explainable Real-Time Decision Engine
 
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-E5533D?logo=github&logoColor=white)](https://aranya2801.github.io/Advanced-explainable-real-time-decision-engine/)
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
@@ -103,6 +104,13 @@ Details and the rationale for every component: [docs/architecture.md](docs/archi
 | Ops | Docker Compose, GitHub Actions, Prometheus metrics, JSON logs | reproducible deployment |
 
 ## Screenshots / demo
+
+Live demo: [aranya2801.github.io/Advanced-explainable-real-time-decision-engine/](https://aranya2801.github.io/Advanced-explainable-real-time-decision-engine/)
+
+The demo is a static page on GitHub Pages. It replays one real run of the pipeline (3,000 simulated events, 591
+decisions) with the same views as the dashboard: forecast and conformal interval, SHAP factors, counterfactuals,
+similar past cases, drift and the audit chain. There is no backend, so it shows recorded output and does not
+score anything new. To refresh it after a new run: `python scripts/export_live_demo.py`.
 
 | Today (daily mode) | Explainability |
 |---|---|

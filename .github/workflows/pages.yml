@@ -1,0 +1,30 @@
+name: Live demo
+
+# Publishes docs/live-demo (static replay of one pipeline run) to the gh-pages branch.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/live-demo/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs/live-demo
+          publish_branch: gh-pages
+          enable_jekyll: false
+          user_name: Aranya Ghosh
+          user_email: aranyaghoshriku2801@gmail.com
+          full_commit_message: Publish live demo
