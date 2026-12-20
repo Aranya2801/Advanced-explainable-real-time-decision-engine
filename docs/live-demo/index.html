@@ -17,7 +17,8 @@
   html, body { margin: 0; }
   body { font: 15px/1.5 "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
   a { color: var(--blue); }
-  .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  .app { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+  .scroll-x { overflow-x: auto; }
   aside { background: var(--side); border-right: 1px solid var(--line); padding: 28px 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
   aside h1 { font-size: 19px; margin: 0 0 4px; }
   aside .sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
@@ -40,7 +41,7 @@
   h2:first-of-type { margin-top: 0; }
   h3 { font-size: 17px; margin: 0 0 10px; }
   .lede { color: var(--muted); margin: -4px 0 16px; }
-  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
   .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
   .card .k { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .card .v { font-size: 23px; font-weight: 700; margin: 4px 0 2px; line-height: 1.2; }
@@ -73,6 +74,7 @@
     aside { position: static; height: auto; }
     main { padding: 22px 18px 50px; }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app { grid-template-columns: minmax(0, 1fr); }
     .grid2, .grid3 { grid-template-columns: 1fr; }
   }
 </style>
@@ -165,7 +167,7 @@
 
     <h2>Audit chain</h2>
     <p class="lede">Each decision is written to an append-only log; every entry stores the hash of the one before it, so an edit anywhere breaks the chain.</p>
-    <table><thead><tr><th>time (UTC)</th><th>action</th><th>decision id</th><th>prev hash</th><th>hash</th></tr></thead><tbody id="audit"></tbody></table>
+    <div class="scroll-x"><table><thead><tr><th>time (UTC)</th><th>action</th><th>decision id</th><th>prev hash</th><th>hash</th></tr></thead><tbody id="audit"></tbody></table></div>
 
     <footer>
       Built from <a href="https://github.com/Aranya2801/Advanced-explainable-real-time-decision-engine">Aranya2801/Advanced-explainable-real-time-decision-engine</a>.
