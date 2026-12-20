@@ -25,6 +25,6 @@ jobs:
           publish_dir: docs/live-demo
           publish_branch: gh-pages
           enable_jekyll: false
-          user_name: Aranya Ghosh
+          user_name: ARANYA GHOSH
           user_email: aranyaghoshriku2801@gmail.com
           full_commit_message: Publish live demo
